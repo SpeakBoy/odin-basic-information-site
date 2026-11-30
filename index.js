@@ -1,60 +1,14 @@
-import http from "node:http";
-import fs from "node:fs/promises";
+const express = require("express");
+const app = express();
 
-const port = 8080;
+app.get("/", (req, res) => res.sendFile(`${__dirname}/index.html`));
+app.get("/about", (req, res) => res.sendFile(`${__dirname}/about.html`));
+app.get("/contact-me", (req, res) => res.sendFile(`${__dirname}/contact-me.html`));
+app.get("{*splat}", (req, res) => res.sendFile(`${__dirname}/404.html`));
 
-const server = http.createServer(async (req, res) => {
-    switch (req.url) {
-        case "/":
-            try {
-                const data = await fs.readFile("./index.html");
-                res.write(data);
-            }
-            catch (err) {
-                console.log(err);
-            }
-            finally {
-                res.end();
-            }
-            break;
-        case "/about":
-            try {
-                const data = await fs.readFile("./about.html");
-                res.write(data);
-            }
-            catch (err) {
-                console.log(err);
-            }
-            finally {
-                res.end();
-            }
-            break;
-        case "/contact-me":
-            try {
-                const data = await fs.readFile("./contact-me.html");
-                res.write(data);
-            }
-            catch (err) {
-                console.log(err);
-            }
-            finally {
-                res.end();
-            }
-        default:
-            res.statusCode = 404;
-            try {
-                const data = await fs.readFile("./404.html");
-                res.write(data);
-            }
-            catch (err) {
-                console.log(err);
-            }
-            finally {
-                res.end();
-            }
-            break;
+const PORT = 8080;
+app.listen(PORT, (error) => {
+    if (error) {
+        throw error;
     }
 });
-
-
-server.listen(port);
